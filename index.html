@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retire in Panama | Expert Consultant</title>
+    <style>
+        /* --- CSS Variables & Resets --- */
+        :root {
+            --blue: #005293;
+            --blue-dark: #003a6c;
+            --blue-light: #e0f2fe;
+            --red: #CE1126;
+            --red-light: #fee2e2;
+            --white: #ffffff;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-800: #065f46;
+            --amber-50: #fffbeb;
+            --amber-200: #fde68a;
+            --amber-800: #92400e;
+            
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--slate-100); color: var(--slate-800); line-height: 1.6; }
+        button { cursor: pointer; border: none; background: none; font: inherit; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.4s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+
+        /* --- Layout & Header --- */
+        .top-bar { display: flex; height: 8px; width: 100%; }
+        .top-bar > div { flex: 1; }
+        .top-bar .bg-blue { background-color: var(--blue); }
+        .top-bar .bg-white { background-color: var(--white); }
+        .top-bar .bg-red { background-color: var(--red); }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--slate-200);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        .header-content {
+            max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo-group { display: flex; align-items: center; gap: 0.75rem; }
+        .logo-icon { font-size: 1.75rem; background: var(--slate-100); padding: 0.5rem; border-radius: 0.5rem; }
+        .logo-text h1 { font-size: 1.5rem; color: var(--blue); font-weight: 900; line-height: 1.1; }
+        .logo-text p { font-size: 0.7rem; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+        
+        .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--slate-600); padding: 0.5rem; }
+
+        .container {
+            max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem;
+            display: flex; gap: 2rem; align-items: flex-start;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            flex: 0 0 25%;
+            background: var(--white);
+            border-radius: 1rem;
+            border: 1px solid var(--slate-200);
+            position: sticky;
+            top: 100px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .sidebar-header {
+            padding: 1.25rem; background: linear-gradient(to bottom right, var(--slate-50), var(--white));
+            border-bottom: 1px solid var(--slate-100);
+            font-size: 0.8rem; font-weight: 900; text-transform: uppercase; color: var(--slate-800); letter-spacing: 0.05em;
+        }
+        .nav-btn {
+            width: 100%; text-align: left; padding: 1rem 1.25rem;
+            display: flex; align-items: center; justify-content: space-between;
+            border-left: 4px solid transparent; color: var(--slate-600);
+            transition: all 0.2s; font-weight: 500;
+        }
+        .nav-btn:hover { background: var(--slate-50); color: var(--red); }
+        .nav-btn.active {
+            background: var(--blue-light); border-left-color: var(--blue);
+            color: var(--blue); font-weight: 700;
+        }
+        .nav-btn .icon { font-size: 1.25rem; margin-right: 0.75rem; }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex: 1; min-width: 0;
+            background: var(--white); border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            border: 1px solid var(--slate-100);
+            overflow: hidden;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+            color: var(--white); padding: 3rem; position: relative;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255,255,255,0.2); padding: 0.25rem 0.75rem;
+            border-radius: 999px; font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;
+        }
+        .hero h2 { font-size: 2.5rem; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+        
+        .content-body { padding: 3rem; }
+        .intro { font-size: 1.125rem; color: var(--slate-700); margin-bottom: 2.5rem; display: flex; gap: 1rem; font-weight: 500; }
+        .intro-icon { font-size: 1.5rem; padding: 0.5rem; background: var(--blue-light); border-radius: 50%; height: fit-content; }
+
+        .section-title { font-size: 1.125rem; font-weight: 900; color: var(--slate-800); text-transform: uppercase; margin-bottom: 1rem; border-bottom: 1px solid var(--slate-100); padding-bottom: 0.5rem;}
+        
+        /* Grid Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+        .feature-card {
+            background: var(--slate-50); border: 1px solid var(--slate-200);
+            padding: 1.5rem; border-radius: 1rem; text-align: left;
+            transition: all 0.3s; position: relative;
+        }
+        .feature-card:hover { border-color: var(--blue); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); transform: translateY(-2px); }
+        .feature-card h4 { color: var(--blue); font-size: 1.125rem; margin-bottom: 0.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;}
+        .feature-card p { color: var(--slate-600); font-size: 0.95rem; }
+        .feature-card .click-hint { margin-top: 1rem; font-size: 0.75rem; font-weight: 700; color: var(--blue); text-transform: uppercase; opacity: 0; transition: opacity 0.3s; }
+        .feature-card:hover .click-hint { opacity: 1; }
+
+        /* Widgets */
+        .widget { background: var(--white); border: 1px solid var(--slate-200); border-radius: 1rem; padding: 1.5rem; margin-bottom: 2.5rem; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+        .widget-header { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 700; color: var(--slate-800); margin-bottom: 1rem; }
+        
+        .budget-btn-group { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .budget-btn { flex: 1; padding: 0.5rem 1rem; border: 1px solid var(--slate-200); border-radius: 0.5rem; font-weight: 600; text-transform: capitalize; background: var(--white); color: var(--slate-600); transition: all 0.2s;}
+        .budget-btn.active { background: var(--blue); color: var(--white); border-color: var(--blue); transform: scale(1.05); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        .budget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; }
+        .budget-item { background: var(--white); border: 1px solid var(--slate-100); padding: 1rem; border-radius: 0.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+        .budget-item.total { background: var(--red); color: var(--white); border: none; }
+        .budget-item span { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); margin-bottom: 0.25rem; }
+        .budget-item.total span { color: var(--red-light); }
+        .budget-item strong { font-size: 1.5rem; font-weight: 800; }
+
+        /* Visa Widget */
+        .visa-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .visa-btn { padding: 0.5rem 1rem; border: 1px solid var(--slate-200); border-radius: 0.5rem; background: var(--slate-50); color: var(--slate-600); font-weight: 500;}
+        .visa-btn:hover { background: var(--slate-200); }
+        .visa-btn.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+        .visa-result { padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; font-size: 0.95rem; }
+        .visa-result.success { background: var(--emerald-50); border: 1px solid var(--emerald-100); color: var(--emerald-800); }
+        .visa-result.warn { background: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-800); }
+        .visa-result.error { background: var(--red-light); border: 1px solid #fecaca; color: #991b1b; }
+        .visa-result.info { background: var(--blue-light); border: 1px solid #bfdbfe; color: var(--blue-dark); }
+
+        /* Deep Dive & Reality Check */
+        .deep-dive { background: var(--slate-900); color: var(--slate-100); border-radius: 1rem; padding: 2rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; }
+        .deep-dive h3 { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--slate-400); margin-bottom: 1rem; }
+        .deep-dive p { font-size: 1.125rem; font-style: italic; border-left: 4px solid var(--red); padding-left: 1rem; line-height: 1.7; }
+
+        .reality-check { background: var(--white); border: 2px solid var(--red-light); border-radius: 1.5rem; overflow: hidden; margin-bottom: 2.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .rc-header { background: linear-gradient(to right, var(--red-light), var(--white)); padding: 1rem 1.5rem; border-bottom: 1px solid var(--red-light); display: flex; align-items: center; gap: 0.75rem; }
+        .rc-header .icon-box { background: var(--red); color: white; padding: 0.5rem; border-radius: 0.5rem; }
+        .rc-header h3 { font-size: 1.25rem; font-weight: 800; }
+        .rc-body { display: flex; flex-direction: column; gap: 2rem; padding: 1.5rem; }
+        @media(min-width: 768px) { .rc-body { flex-direction: row; padding: 2rem; } }
+        .rc-half { flex: 1; }
+        .rc-label { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .rc-label.red { color: var(--red); }
+        .rc-label.green { color: var(--emerald-700); }
+        .rc-label::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 50%; }
+        .rc-label.red::before { background: var(--red); }
+        .rc-label.green::before { background: var(--emerald-600); }
+        .mitigation-box { background: var(--emerald-50); border: 1px solid var(--emerald-100); padding: 1.5rem; border-radius: 1rem; }
+
+        /* References */
+        .references { border-top: 2px solid var(--slate-100); padding-top: 2rem; }
+        .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+        .ref-card { display: flex; align-items: flex-start; gap: 0.75rem; background: var(--white); border: 1px solid var(--slate-200); padding: 1.25rem; border-radius: 1rem; transition: all 0.2s; }
+        .ref-card:hover { border-color: var(--blue); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .ref-card span { font-size: 0.875rem; font-weight: 700; color: var(--slate-600); line-height: 1.4; }
+        .ref-card:hover span { color: var(--blue); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 50; padding: 1rem; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: var(--white); border-radius: 1.5rem; width: 100%; max-width: 600px;
+            overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            transform: translateY(20px); transition: transform 0.3s;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .modal-header { background: linear-gradient(to right, var(--blue), var(--blue-dark)); padding: 2rem; color: var(--white); position: relative; }
+        .modal-header .close-btn { position: absolute; top: 1.5rem; right: 1.5rem; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.1); border-radius: 50%; width: 36px; height: 36px; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .modal-header .close-btn:hover { background: rgba(255,255,255,0.2); color: var(--white); }
+        .modal-body { padding: 2rem; }
+        .modal-body p { font-size: 1.125rem; color: var(--slate-700); line-height: 1.7; font-weight: 500; }
+        .modal-footer { padding: 1.5rem 2rem; border-top: 1px solid var(--slate-100); text-align: right; }
+        .btn-close { background: var(--slate-100); color: var(--slate-800); padding: 0.75rem 1.5rem; border-radius: 0.75rem; font-weight: 700; transition: background 0.2s; }
+        .btn-close:hover { background: var(--slate-200); }
+
+        /* Footer */
+        footer { background: var(--slate-900); color: var(--slate-400); text-align: center; padding: 3rem 1.5rem; border-top: 4px solid var(--blue); margin-top: 3rem; }
+        footer .footer-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+        /* Mobile Adjustments */
+        @media(max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .sidebar { display: none; position: static; border-radius: 0; border: none; border-bottom: 1px solid var(--slate-200); margin: -2rem -1.5rem 2rem -1.5rem; }
+            .sidebar.mobile-open { display: block; }
+            .container { flex-direction: column; }
+            .hero, .content-body { padding: 1.5rem; }
+            .hero h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="bg-blue"></div><div class="bg-white"></div><div class="bg-red"></div>
+        </div>
+        <div class="header-content">
+            <div class="logo-group">
+                <div class="logo-icon">📍</div>
+                <div class="logo-text">
+                    <h1>Retire in Panama</h1>
+                    <p>Expert Consultation Guide</p>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">Explore Topics</div>
+            <nav id="nav-menu"></nav>
+        </aside>
+
+        <!-- Dynamic Main Content -->
+        <main class="main-content animate-fade-in-up" id="main-content"></main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-icon">📍</div>
+        <p style="font-weight: 600; color: var(--slate-300);">Expert Panama Retirement Consultant</p>
+        <p style="font-size: 0.875rem; margin-top: 0.5rem;">© 2026 Curated exclusively from authorized relocation materials.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="detail-modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <button class="close-btn" onclick="closeModal()">✕</button>
+                <p style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue-light); margin-bottom: 0.25rem;" id="modal-tag">Category</p>
+                <h3 style="font-size: 1.75rem; font-weight: 900;" id="modal-title">Title</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modal-text">Content goes here.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-close" onclick="closeModal()">Close Detail</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // --- Application Data ---
+        const contentData = [
+            {
+                id: 'culture',
+                title: 'Culture & Lifestyle',
+                tagline: 'The Gold Standard of Retirement',
+                icon: '☀️',
+                intro: "Panama is globally recognized as a top-tier retirement haven. It offers an unparalleled blend of vibrant local culture, deep economic stability, and incredibly diverse landscapes—all within a short flight from the US and operating on the US Dollar.",
+                details: [
+                    { title: "Diverse Locales", text: "Choose the cosmopolitan buzz of Panama City, the cool eternal spring of Boquete, or the laid-back beach life in Coronado or Bocas del Toro.", expandedText: "Panama City offers a Miami-like skyline with world-class dining, theater, and nightlife. If you prefer cooler weather, the Chiriquí highlands (Boquete, Volcán, Tierras Altas) offer 'eternal spring' temperatures (70s°F year-round) and a large established expat community. For beach lovers, the Pacific Riviera (Coronado, San Carlos) provides resort-style living just an hour from the capital, while Bocas del Toro offers a laid-back, surfing, and eco-friendly Caribbean island vibe." },
+                    { title: "Economic Stability", text: "Anchored by the Panama Canal and a robust banking sector, the economy provides a safe harbor for expats and their investments.", expandedText: "Panama's high level of safety and economic security is a direct product of its political stability and strong ties to the United States. The economy is heavily buoyed by the revenues of the Panama Canal and its status as an international banking hub. Because Panama uses the US Dollar (the Balboa is pegged 1:1), American retirees face zero currency exchange risk or devaluation of their pensions." },
+                    { title: "Safety First", text: "Panama consistently ranks as one of the safest countries in Latin America with strong democratic ties to the US.", expandedText: "Panama is widely known as one of the safest countries in Latin America to live and retire. While petty theft can occur in crowded areas (as with any global destination), violent crime against tourists and expats is rare. The country is geographically positioned south of the hurricane belt, making it incredibly safe from major natural weather disasters compared to Caribbean islands or Florida." }
+                ],
+                deepDive: "Panama offers a unique blend of tradition and modernity. You can enjoy high-speed internet (even Starlink in remote areas like Bocas) while living steps away from pristine rainforests. The local people are famously welcoming, provided you respect their customs.",
+                challenge: "Navigating 'Panama Time' & Cultural Etiquette",
+                challengeDesc: "Expats often experience friction by applying North American expectations to scheduling. Time has a more relaxed rhythm here. Furthermore, typical US-style directness in communication is often perceived as rude.",
+                mitigation: "Adopt a patient mindset and embrace the slower pace. Crucially, always use proper greetings. Never walk up to a desk or enter a room without first saying 'Buenos dias' or 'Buenas tardes'. This simple sign of respect instantly changes how locals respond to you.",
+                referenceLinks: [
+                    { name: "How to Be Polite to the Local Panamanian People", url: "https://www.retireinpanamatours.com/post/how-to-be-polite-to-the-local-panamanian-people/" },
+                    { name: "Cultural Differences Expats Should Understand", url: "https://glpinternationalsales.com/cultural-differences-expats-should-understand-before-moving-to-panama/" },
+                    { name: "Is Panama Safe?: A Local's Crime Guide", url: "https://solbungalowsbocas.com/panama-safety/" }
+                ]
+            },
+            {
+                id: 'visas',
+                title: 'Visas & Residency',
+                tagline: "The World's Best Retiree Program",
+                icon: '📄',
+                intro: "Panama actively incentivizes your arrival. The Pensionado (Retiree) Visa is widely considered the best in the world, granting permanent residency and a suite of nationwide discounts that drastically lower your living costs.",
+                details: [
+                    { title: "Income Requirement", text: "You only need a verifiable lifetime monthly pension of $1,000. Drops to $750/mo if you buy a $100k+ property.", expandedText: "To qualify for the Pensionado Visa, your $1,000/month income must be a guaranteed lifetime pension. This can come from Social Security, a military pension, or a regulated corporate retirement company. You will need heavily authenticated proof, such as an apostilled letter from the paying agency. If you decide to purchase Panamanian real estate valued at over $100,000, the monthly income requirement drops to just $750." },
+                    { title: "Dependents", text: "Spouses can be added for an additional $250/month in proven income.", expandedText: "If you are bringing your spouse, your guaranteed pension must be at least $1,250 per month ($1,000 for you + $250 for your dependent). You will also be required to provide an apostilled, authenticated copy of your marriage certificate to the Panamanian immigration authorities." },
+                    { title: "Incredible Discounts", text: "Enjoy by law: 25% off utility bills, 25% off airline tickets, 50% off movies, and 20% off doctors.", expandedText: "Panamanian Law 9 grants Pensionados incredible nationwide discounts. This isn't just a marketing gimmick; it's the law. Benefits include 50% off entertainment (movies, concerts, sporting events), 30% off bus, boat, and train fares, 25% off airline tickets, 25% off monthly energy bills, 20% off doctor's consultations, 15% off hospital bills, and 10% off prescription medicines." },
+                    { title: "Alternative Visas", text: "Don't have a pension? The Qualified Investor Visa grants immediate permanent residency for a $300,000 real estate investment.", expandedText: "If you aren't yet collecting a pension, Panama offers excellent alternatives. The Qualified Investor Visa (Golden Visa) gives you immediate permanent residency for a $300,000 real estate investment. Alternatively, the Friendly Nations Visa allows citizens of certain countries (including the US and Canada) to gain residency by purchasing a $200,000 property or by proving employment in Panama." }
+                ],
+                deepDive: "You are also entitled to a one-time duty exemption of up to $10,000 on the importation of your household goods, making shipping your life over much more affordable.",
+                challenge: "Bureaucratic Opacity & Paperwork",
+                challengeDesc: "The Panamanian immigration process is heavily paper-based. FBI background checks, apostilled birth and marriage certificates, and bank letters must be perfectly prepared. Government offices can move slowly.",
+                mitigation: "Never attempt a DIY visa application. By law, you must use a Panamanian immigration attorney. Hire a reputable, specialized relocation lawyer to review your documents before you leave your home country to prevent costly delays.",
+                referenceLinks: [
+                    { name: "Pensionado Visa Panama: Complete Guide", url: "https://www.globalcitizensolutions.com/" },
+                    { name: "Panama Friendly Nations Visa Guide", url: "https://nomadcapitalist.com/" },
+                    { name: "Panama Retiree and Pensioner Visa Overview", url: "https://kraemerlaw.com/en/panama-retiree-and-pensioner-visa/" }
+                ]
+            },
+            {
+                id: 'costofliving',
+                title: 'Cost of Living',
+                tagline: 'Stretch Your Retirement Dollars',
+                icon: '💲',
+                intro: "Your money goes 30% to 50% further here than in major US cities. Whether you want to live frugally in a rural town or enjoy luxury high-rise living in the capital, Panama accommodates a wide spectrum of budgets.",
+                details: [
+                    { title: "Housing", text: "A 2-bedroom home in Boquete is ~$800/mo. A modern Panama City condo might run $1,000-$1,500/mo.", expandedText: "Housing costs vary drastically by location. Inside the 'expat bubble', such as Coronado or premium high-rises in Panama City, expect to pay $1,000 to $2,500+ for nice accommodations. However, in the Chiriquí highlands (like Boquete) or interior towns, lovely 2-bedroom homes with yards can easily be found starting around $800 a month." },
+                    { title: "Utilities", text: "Water and internet are cheap. Electricity is the wild card, heavily dependent on your air conditioning usage.", expandedText: "Water and trash service is usually incredibly cheap, often ranging from $10 to $20 a month. High-speed internet and cellular data are also highly affordable. The major variable is electricity. Since Panama is tropical, heavy air-conditioning use can push electric bills over $150-$200/month. Remember, if you have a Pensionado Visa, you get an automatic 25% discount on your energy bill!" },
+                    { title: "Dining & Food", text: "Local restaurant meals often cost $6–$12 per person. A mid-range dinner for two is typically $30–$60.", expandedText: "Eating at local 'Fondas' (traditional cafeterias) will score you a massive, hearty meal of chicken, rice, beans, and salad for under $6. Fine dining in Panama City matches global standards but remains 30% cheaper than New York or LA. However, if you insist on buying imported American grocery brands (like specific cereals or snacks), expect to pay a high premium." }
+                ],
+                deepDive: "While imported American grocery brands carry a premium, embracing local produce, meats, and markets will drastically reduce your monthly food expenditures.",
+                challenge: "The 'Expat Bubble' Premium",
+                challengeDesc: "Living in highly concentrated expat enclaves (like gated communities in Coronado or high-end towers in Panama City) will drive your budget up closer to US levels.",
+                mitigation: "To maximize savings, look slightly outside the bubble to interior towns like Penonomé, Chitré, Las Tablas, or Dolega, where costs are 30-50% lower. Always rent for 6-12 months before buying to test the neighborhood.",
+                referenceLinks: [
+                    { name: "Cost of Living in Panama Table of Expenses", url: "https://internationalliving.com/" },
+                    { name: "How much money do you need to retire in Panama?", url: "https://thelatinvestor.com/" },
+                    { name: "Panama Utilities & Electricity Costs", url: "https://www.relofirm.com/" }
+                ]
+            },
+            {
+                id: 'realestate',
+                title: 'Real Estate',
+                tagline: 'Strong Rights for Foreign Buyers',
+                icon: '🏠',
+                intro: "Panama offers one of the most foreign-friendly property markets in Latin America. Foreigners possess the exact same constitutional property rights as Panamanian citizens, with no restrictions on repatriating capital.",
+                details: [
+                    { title: "Market Variety", text: "Options range from beachfront condos on the Pacific Riviera to mountain estates and urban apartments.", expandedText: "The market is diverse. You can invest in pre-construction high-rises in Panama City neighborhoods like Costa del Este or Punta Pacifica. For resort living, Buenaventura on the Pacific Riviera offers world-class golf and beaches. For cooler climates, properties in Boquete or Volcán range from gated communities to private mountain farms." },
+                    { title: "Taxes & Fees", text: "Expect a 2% transfer tax when purchasing. Property taxes overall are remarkably low compared to the US.", expandedText: "When buying property, closing costs typically run around 2% for the transfer tax and 3% for advance capital gains tax. Ongoing property taxes are very favorable; primary residences enjoy a tax exemption on the first $120,000 of value, with rates maxing out at just 0.7% on values above $700,000. New constructions often come with long-term property tax exemptions." },
+                    { title: "Public Registry", text: "Ownership of titled land is safely recorded in a centralized, modernized Public Registry.", expandedText: "Unlike some emerging markets, Panama has a highly modernized, centralized, and digital Public Registry. This ensures that when you buy 'Titled' property, your ownership is absolute, verifiable, and protected by the Panamanian constitution with exactly the same rights afforded to local citizens." }
+                ],
+                deepDive: "You do not need to be a resident to buy property in Panama. Many expats purchase their retirement home years in advance as an investment or rental property before making the full move.",
+                challenge: "Right of Possession (ROP) Land",
+                challengeDesc: "Not all land is 'Titled'. Some is sold as 'Right of Possession' (ROP), meaning the government owns the land and you only buy the right to use it. This carries massive legal risks and cannot be mortgaged.",
+                mitigation: "Strictly avoid ROP properties unless you are a highly experienced local investor. Only buy fully Titled property. Always retain an independent Panamanian real estate attorney to verify title, handle escrow, and check for hidden easements.",
+                referenceLinks: [
+                    { name: "Buying Property in Panama: Legal Guide", url: "https://www.relofirm.com/buying-property-in-panama/" },
+                    { name: "Title vs. ROP: Understanding Property Rights", url: "https://casasolution.com/" },
+                    { name: "Is It Safe to Buy Property in Panama?", url: "https://panamacoastalrealestate.com/" }
+                ]
+            },
+            {
+                id: 'healthcare',
+                title: 'Healthcare & Medicare',
+                tagline: 'World-Class Care at a Fraction of the Cost',
+                icon: '❤️',
+                intro: "Panama’s private healthcare system is exceptional. In hubs like Panama City and David, you will find ultra-modern hospitals staffed by English-speaking, internationally trained specialists—often at up to 70% less than US prices.",
+                details: [
+                    { title: "Affordability", text: "Routine doctor visits can cost as little as $20-$50 out of pocket. Many expats simply pay cash for routine care.", expandedText: "Because costs are so low, many expats choose to 'self-insure' for day-to-day medical needs. A consultation with an English-speaking specialist (like a cardiologist) often costs between $50 and $80. Dental cleanings and routine lab work are equally inexpensive, meaning you can often pay out of pocket without breaking the bank." },
+                    { title: "Private Insurance", text: "Local and international private health insurance plans are readily available and highly affordable.", expandedText: "If you prefer to be fully covered, major providers like MAPFRE offer excellent local health insurance plans. Monthly premiums are heavily dependent on age but are vastly cheaper than US counterparts. For those who travel often, international brokers like Pacific Prime can set you up with global health plans that cover you in Panama, the US, and worldwide." },
+                    { title: "Public System", text: "Panama has public systems (MINSA and CSS), but expats predominantly use the private sector.", expandedText: "Panama's public healthcare is managed by the Ministry of Health (MINSA) and Social Security (CSS). While incredibly cheap (sometimes just a few dollars a visit), the public system is strained. Expats generally avoid it due to long wait times, lack of modern amenities, and a lower likelihood of finding English-speaking staff." }
+                ],
+                deepDive: "Many top doctors in Panama City are affiliated with major US hospitals (like Johns Hopkins) and boast board certifications from the United States.",
+                challenge: "The Medicare Gap",
+                challengeDesc: "Traditional US Medicare (Parts A & B) stops at the border. It will not cover your routine care or hospital stays while you are living as an expat in Panama.",
+                mitigation: "Do not rely on standard Medicare. Instead, work with an expat insurance specialist to switch to a Medicare Advantage plan that includes global urgent and emergency care coverage. Pair this with a local private plan for routine needs.",
+                referenceLinks: [
+                    { name: "Navigating Medicare as a U.S. Expat in Panama", url: "https://newsroompanama.com/" },
+                    { name: "Health Insurance for American Expats in Panama", url: "https://www.pacificprime.com/" },
+                    { name: "Travel outside the U.S. - Medicare Guidelines", url: "https://www.medicare.gov/coverage/travel-outside-the-u.s." }
+                ]
+            },
+            {
+                id: 'taxes',
+                title: 'Taxes & Compliance',
+                tagline: 'Territorial Taxation Advantages',
+                icon: '🏛️',
+                intro: "Panama operates on a 'Territorial Tax System.' This is a massive financial boon for expats, meaning Panama only taxes income generated within its borders.",
+                details: [
+                    { title: "Zero Tax on US Income", text: "Your US Social Security, pensions, 401(k) distributions, and foreign investment income are 100% tax-free in Panama.", expandedText: "Because of Panama's territorial tax code, if your money is earned outside of Panama, Panama will not tax it. This means your retirement pensions, US-based business income, rental income from properties in the US, and stock market dividends remain completely untaxed by the Panamanian government." },
+                    { title: "Corporate Structures", text: "It is simple and cost-effective to set up a Panamanian Corporation or Foundation to manage assets.", expandedText: "Panama is world-renowned for its asset protection vehicles. Expats frequently use Panamanian Corporations (Sociedad Anónima) or Private Interest Foundations to hold title to their real estate or manage offshore businesses. These structures offer robust privacy and ease of estate planning." },
+                    { title: "Bank Accounts", text: "Expats can open local bank accounts, though the compliance paperwork is thorough.", expandedText: "Opening a bank account in Panama is entirely possible but requires patience. Due to strict international banking and anti-money laundering regulations, you will be required to provide extensive 'Know Your Customer' (KYC) documents, including bank reference letters, tax returns, and proof of income sources." }
+                ],
+                deepDive: "Because Panama uses the US Dollar, you completely avoid the currency exchange risk and fluctuation that plagues expats in other Latin American countries.",
+                challenge: "Ongoing US Tax Obligations",
+                challengeDesc: "Moving to a tax-haven like Panama does not sever your ties to the IRS. The US taxes based on citizenship, meaning you must still file annual tax returns regardless of where you live.",
+                mitigation: "Stay strictly compliant. You must file an FBAR if your foreign bank accounts exceed $10,000 at any time, and report assets under FATCA (Form 8938). Hire a specialized US Expat CPA to utilize the Foreign Earned Income Exclusion and avoid heavy penalties.",
+                referenceLinks: [
+                    { name: "Guide to Panama's Territorial Tax System", url: "https://pacificlegal.ca/" },
+                    { name: "Taxes for US Expats Living in Panama", url: "https://www.greenbacktaxservices.com/" },
+                    { name: "Understanding FBAR & FATCA For Expats", url: "https://www.vernitaxlaw.com/" }
+                ]
+            },
+            {
+                id: 'driving',
+                title: 'Transportation',
+                tagline: 'Navigating the Isthmus',
+                icon: '🚗',
+                intro: "Panama features the best infrastructure in Central America, including the Pan-American Highway connecting the country and a modern Metro system in the capital.",
+                details: [
+                    { title: "Tourist Driving", text: "You can legally drive using your US or Canadian driver's license for up to 90 days after entry.", expandedText: "When you first arrive on a tourist stamp, your home country's driver's license is perfectly valid for 90 days. Renting a car is easy and affordable. However, do not overstay this 90-day limit without transitioning your license, as traffic police conduct frequent checkpoints." },
+                    { title: "Public Transit", text: "Taxis, Ubers, and cross-country buses are incredibly cheap, reliable, and popular among expats.", expandedText: "Many expats in Panama City choose not to own a car at all. The Metro (subway) is clean, modern, and costs less than $1 per ride. Uber is ubiquitous and very cheap (often $3-$6 for city rides). For exploring the country, luxury air-conditioned double-decker buses run frequently between Panama City and David." },
+                    { title: "Modernization", text: "Panama is rolling out highly secure driver's licenses featuring QR codes to streamline traffic enforcement.", expandedText: "As of late 2025, the transit authority (ATTT) and Sertracen are issuing new, highly secure driver's licenses with embedded QR codes. This modernization helps prevent fraud and ensures a smoother process at police checkpoints." }
+                ],
+                deepDive: "A car is necessary in mountain towns like Boquete or beach areas like Coronado, but in Panama City, many expats rely entirely on Uber and the Metro to avoid heavy traffic.",
+                challenge: "License Transition & Age Restrictions",
+                challengeDesc: "Once you receive your temporary residency card, your foreign license is immediately invalid. If caught, your vehicle can be impounded. Furthermore, drivers aged 70+ must jump through extra hoops.",
+                mitigation: "Apply for a Panamanian license immediately upon getting residency (involves authenticating your home license). If you are 70 or older, be prepared to renew your license every 2 years, which requires a medical certificate from a specialist in internal medicine or geriatrics.",
+                referenceLinks: [
+                    { name: "How To Get A Panama Driver's License", url: "https://www.relofirm.com/" },
+                    { name: "When Can You Get Your New Drivers License", url: "https://expat-tations.com/law/new-drivers-license-in-panama/" },
+                    { name: "License Extension & Appointments - Sertracen", url: "https://www.licencia.com.pa" }
+                ]
+            },
+            {
+                id: 'resources',
+                title: 'Essential Resources',
+                tagline: 'Official Channels & Directories',
+                icon: '📖',
+                intro: "Navigating a new country is much easier when you know exactly where to look. We have curated a directory of essential Panamanian government agencies, health networks, and official services frequently utilized by expats.",
+                details: [
+                    { title: "Transportation & Driving", text: "Links to the Panamanian transit authority and the official license issuer.", expandedText: "For all driving-related needs, you will interact with the ATTT (Autoridad del Tránsito y Transporte Terrestre) and Sertracen. Sertracen handles the actual issuance and renewal of licenses. To get an appointment for a license extension or renewal, you must book through their official portal at licencia.com.pa." },
+                    { title: "Government & Legal Entities", text: "Links to the tax authority (DGI), the Public Registry, and the Electoral Tribunal.", expandedText: "When buying property, your lawyer will interact with the Registro Público de Panamá (Public Registry). For property taxes and business taxes, the governing body is the DGI (Dirección General de Ingresos). If you lose your residency card or need certain civic documents, you may be directed to the Tribunal Electoral (Electoral Tribunal)." },
+                    { title: "Healthcare Systems", text: "Information on the Ministry of Health and Social Security infrastructure.", expandedText: "Public health in Panama is governed by two main bodies: MINSA (Ministry of Health) which operates public hospitals and clinics, and CSS (Caja de Seguro Social) which manages the social security healthcare network. Expats also frequently use private hospital networks like Hospital Punta Pacifica and Hospital Nacional." },
+                    { title: "U.S. Embassy & State Dept", text: "Official resources from the United States government for citizens abroad.", expandedText: "It is highly recommended that all U.S. expats register with the STEP (Smart Traveler Enrollment Program) via travel.state.gov. The U.S. Embassy in Panama City provides notary services, passport renewals, and emergency assistance for American citizens residing in or visiting Panama." }
+                ],
+                deepDive: "While official government websites are the best source of truth, keep in mind that almost all of them will be entirely in Spanish. Using a browser with built-in translation features (like Google Chrome) is highly recommended for navigating these portals.",
+                challenge: "Language Barriers & Portal Reliability",
+                challengeDesc: "Panamanian government websites can sometimes experience downtime, and finding the exact form or appointment portal you need in a secondary language can be frustrating.",
+                mitigation: "If a website isn't working, be patient and try again the next day. Better yet, for complex tasks like property registration, visa applications, or tax filing, rely on your bilingual Panamanian attorney or CPA rather than attempting to navigate the portals yourself.",
+                referenceLinks: [
+                    { name: "U.S. Embassy in Panama - Official Website", url: "https://pa.usembassy.gov" },
+                    { name: "Panama Travel Advisory - U.S. State Department", url: "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/panama-travel-advisory.html" },
+                    { name: "Registro Público de Panamá", url: "https://www.registro-publico.gob.pa" }
+                ]
+            }
+        ];
+
+        // --- Application State ---
+        const state = {
+            activeTab: 'culture',
+            isMobileMenuOpen: false,
+            lifestyle: 'moderate',
+            hasPension: null,
+            pensionAmount: null
+        };
+
+        // --- Budget Data ---
+        const budgets = {
+            frugal: { rent: 600, food: 350, utilities: 80, healthcare: 100, fun: 200, total: 1330 },
+            moderate: { rent: 1100, food: 500, utilities: 150, healthcare: 200, fun: 400, total: 2350 },
+            luxury: { rent: 2000, food: 800, utilities: 300, healthcare: 350, fun: 800, total: 4250 }
+        };
+
+        // --- Resource Data ---
+        const resourceCategories = [
+            {
+                title: "Transportation & Driving",
+                links: [
+                    { name: "Sertracen Panamá (License Issuance)", url: "https://www.licencia.com.pa" },
+                    { name: "ATTT (Autoridad del Tránsito)", url: "https://www.transito.gob.pa" }
+                ]
+            },
+            {
+                title: "Government & Legal",
+                links: [
+                    { name: "DGI (Taxes)", url: "https://dgi.mef.gob.pa" },
+                    { name: "Registro Público de Panamá", url: "https://www.registro-publico.gob.pa" },
+                    { name: "Tribunal Electoral", url: "https://www.tribunal-electoral.gob.pa" }
+                ]
+            },
+            {
+                title: "Healthcare",
+                links: [
+                    { name: "MINSA (Ministry of Health)", url: "https://www.minsa.gob.pa" },
+                    { name: "CSS (Caja de Seguro Social)", url: "https://w3.css.gob.pa" }
+                ]
+            },
+            {
+                title: "U.S. Embassy & Travel",
+                links: [
+                    { name: "U.S. Embassy in Panama", url: "https://pa.usembassy.gov" },
+                    { name: "U.S. State Dept - Travel Advisory", url: "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/panama-travel-advisory.html" }
+                ]
+            }
+        ];
+
+        // --- Actions ---
+        function setActiveTab(tabId) {
+            state.activeTab = tabId;
+            state.isMobileMenuOpen = false;
+            renderApp();
+        }
+
+        function toggleMobileMenu() {
+            state.isMobileMenuOpen = !state.isMobileMenuOpen;
+            document.getElementById('sidebar').classList.toggle('mobile-open', state.isMobileMenuOpen);
+            document.querySelector('.mobile-menu-btn').innerHTML = state.isMobileMenuOpen ? '✕' : '☰';
+        }
+
+        function openDetail(tabIdx, detailIdx) {
+            const data = contentData[tabIdx].details[detailIdx];
+            document.getElementById('modal-tag').innerText = contentData[tabIdx].title;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-text').innerText = data.expandedText || data.text;
+            document.getElementById('detail-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.remove('active');
+        }
+
+        function setBudget(level) {
+            state.lifestyle = level;
+            renderApp();
+        }
+
+        function setVisaHasPension(val) {
+            state.hasPension = val;
+            state.pensionAmount = null;
+            renderApp();
+        }
+
+        function setVisaAmount(val) {
+            state.pensionAmount = val;
+            renderApp();
+        }
+
+        // --- Rendering ---
+        function renderSidebar() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.innerHTML = contentData.map(item => `
+                <button class="nav-btn ${state.activeTab === item.id ? 'active' : ''}" onclick="setActiveTab('${item.id}')">
+                    <span style="display:flex; align-items:center;">
+                        <span class="icon">${item.icon}</span> ${item.title}
+                    </span>
+                    ${state.activeTab === item.id ? '<span>➔</span>' : ''}
+                </button>
+            `).join('');
+        }
+
+        function buildBudgetWidget() {
+            const current = budgets[state.lifestyle];
+            return `
+                <div class="widget">
+                    <div class="widget-header">🧮 Interactive Monthly Budget Estimator</div>
+                    <p style="font-size:0.875rem; color:var(--slate-600); margin-bottom:1.5rem;">Estimate your monthly costs for a couple based on your desired lifestyle in Panama.</p>
+                    <div class="budget-btn-group">
+                        ${['frugal', 'moderate', 'luxury'].map(level => `
+                            <button class="budget-btn ${state.lifestyle === level ? 'active' : ''}" onclick="setBudget('${level}')">${level}</button>
+                        `).join('')}
+                    </div>
+                    <div class="budget-grid">
+                        <div class="budget-item"><span>Rent/Housing</span><strong>$${current.rent}</strong></div>
+                        <div class="budget-item"><span>Groceries & Dining</span><strong>$${current.food}</strong></div>
+                        <div class="budget-item"><span>Utilities (w/ AC)</span><strong>$${current.utilities}</strong></div>
+                        <div class="budget-item"><span>Healthcare</span><strong>$${current.healthcare}</strong></div>
+                        <div class="budget-item"><span>Entertainment</span><strong>$${current.fun}</strong></div>
+                        <div class="budget-item total"><span>Estimated Total</span><strong>$${current.total}</strong></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildVisaWidget() {
+            let resultHtml = '';
+            if (state.hasPension === false) {
+                resultHtml = `<div class="visa-result info"><strong>Consider the Qualified Investor Visa:</strong> Since you don't have a lifetime pension, you can still obtain permanent residency by investing $300,000 in Panamanian real estate.</div>`;
+            } else if (state.hasPension === true) {
+                if (state.pensionAmount === 'high') {
+                    resultHtml = `<div class="visa-result success">✅ <strong>You are fully eligible!</strong> With a guaranteed pension over $1,000/month, you qualify for the coveted Pensionado Visa and all its massive discounts.</div>`;
+                } else if (state.pensionAmount === 'low') {
+                    resultHtml = `<div class="visa-result warn">🌍 <strong>Partial Eligibility:</strong> Since your pension is between $750 and $999, you can still qualify for the Pensionado Visa <em>if</em> you purchase a Panamanian property worth at least $100,000.</div>`;
+                } else if (state.pensionAmount === 'none') {
+                    resultHtml = `<div class="visa-result error">Your pension must be at least $750/month (with a property purchase) to qualify for the Pensionado Visa.</div>`;
+                }
+            }
+
+            return `
+                <div class="widget">
+                    <div class="widget-header">✅ Visa Eligibility Check</div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <p style="font-weight:600; margin-bottom:0.5rem;">Do you have a guaranteed lifetime pension (e.g., Social Security, Military)?</p>
+                        <div class="visa-btns">
+                            <button class="visa-btn ${state.hasPension === true ? 'active' : ''}" onclick="setVisaHasPension(true)">Yes</button>
+                            <button class="visa-btn ${state.hasPension === false ? 'active' : ''}" onclick="setVisaHasPension(false)">No</button>
+                        </div>
+                    </div>
+                    ${state.hasPension === true ? `
+                        <div class="animate-fade-in-up" style="margin-bottom: 1.5rem;">
+                            <p style="font-weight:600; margin-bottom:0.5rem;">What is your monthly pension amount?</p>
+                            <div class="visa-btns">
+                                <button class="visa-btn ${state.pensionAmount === 'high' ? 'active' : ''}" onclick="setVisaAmount('high')">$1,000 or more</button>
+                                <button class="visa-btn ${state.pensionAmount === 'low' ? 'active' : ''}" onclick="setVisaAmount('low')">$750 to $999</button>
+                                <button class="visa-btn ${state.pensionAmount === 'none' ? 'active' : ''}" onclick="setVisaAmount('none')">Under $750</button>
+                            </div>
+                        </div>
+                    ` : ''}
+                    ${resultHtml}
+                </div>
+            `;
+        }
+
+        function buildResourceWidget() {
+            return `
+                <div class="widget">
+                    <div class="widget-header" style="border-bottom: 1px solid var(--slate-200); padding-bottom:1rem;">📖 Directory of Local Services</div>
+                    <div class="grid" style="margin-top:1.5rem;">
+                        ${resourceCategories.map(cat => `
+                            <div>
+                                <h5 style="font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">${cat.title}</h5>
+                                <ul style="display:flex; flex-direction:column; gap:0.5rem;">
+                                    ${cat.links.map(link => `
+                                        <li>
+                                            <a href="${link.url}" target="_blank" rel="noopener noreferrer" style="color:var(--slate-600); font-weight:500; font-size:0.95rem; display:flex; align-items:flex-start; gap:0.5rem;">
+                                                <span style="opacity:0.5; font-size:0.8rem; margin-top:2px;">↗️</span>
+                                                <span style="transition: color 0.2s;" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--slate-600)'">${link.name}</span>
+                                            </a>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMain() {
+            const container = document.getElementById('main-content');
+            const idx = contentData.findIndex(item => item.id === state.activeTab);
+            const active = contentData[idx];
+
+            let customWidget = '';
+            if (active.id === 'costofliving') customWidget = buildBudgetWidget();
+            if (active.id === 'visas') customWidget = buildVisaWidget();
+            if (active.id === 'resources') customWidget = buildResourceWidget();
+
+            let refLinksHtml = '';
+            if (active.referenceLinks && active.referenceLinks.length > 0) {
+                refLinksHtml = `
+                    <div class="references">
+                        <div class="section-title" style="border:none; display:flex; align-items:center; gap:0.5rem;"><span style="color:var(--blue)">📖</span> Additional Reference Material</div>
+                        <div class="ref-grid">
+                            ${active.referenceLinks.map(link => `
+                                <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="ref-card">
+                                    <span style="opacity:0.6; margin-top:2px;">↗️</span>
+                                    <span>${link.name}</span>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="hero">
+                    <div style="position: absolute; top: 0; right: 0; padding: 2rem; opacity: 0.1; font-size: 8rem; transform: translate(20%, -20%); user-select: none;">${active.icon}</div>
+                    <div style="position: relative; z-index: 10;">
+                        <div class="hero-badge">
+                            ${active.icon} <span>${active.title}</span>
+                        </div>
+                        <h2>${active.tagline}</h2>
+                    </div>
+                </div>
+                
+                <div class="content-body">
+                    <div class="intro">
+                        <div class="intro-icon">ℹ️</div>
+                        <p>${active.intro}</p>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--slate-100); padding-bottom:0.5rem;">
+                        <h3 class="section-title" style="margin:0; border:none; padding:0;">Key Features</h3>
+                        <span style="font-size:0.75rem; background:var(--slate-100); padding:0.25rem 0.5rem; border-radius:0.25rem; font-weight:700; text-transform:uppercase; color:var(--slate-500);">Select a card to expand</span>
+                    </div>
+
+                    <div class="grid">
+                        ${active.details.map((detail, dIdx) => `
+                            <button class="feature-card" onclick="openDetail(${idx}, ${dIdx})">
+                                <div style="position:absolute; top:1rem; right:1rem; opacity:0; transition:opacity 0.3s; color:var(--blue);" class="plus-icon">➕</div>
+                                <h4><span style="color:var(--red);">➔</span> ${detail.title}</h4>
+                                <p>${detail.text}</p>
+                                <div class="click-hint">Click for Deep Dive</div>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    ${customWidget}
+
+                    <div class="deep-dive">
+                        <h3>Consultant's Overview</h3>
+                        <p>"${active.deepDive}"</p>
+                    </div>
+
+                    <div class="reality-check">
+                        <div class="rc-header">
+                            <div class="icon-box">⚠️</div>
+                            <h3>Real-World Reality Check</h3>
+                        </div>
+                        <div class="rc-body">
+                            <div class="rc-half">
+                                <div class="rc-label red">The Challenge</div>
+                                <p style="font-size:1.125rem; font-weight:800; margin-bottom:0.5rem;">${active.challenge}</p>
+                                <p style="color:var(--slate-600);">${active.challengeDesc}</p>
+                            </div>
+                            <div class="rc-half mitigation-box">
+                                <div class="rc-label green">Mitigation Strategy</div>
+                                <p style="font-weight:500;">${active.mitigation}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${refLinksHtml}
+                </div>
+            `;
+
+            // Reset animation
+            container.classList.remove('animate-fade-in-up');
+            void container.offsetWidth; // trigger reflow
+            container.classList.add('animate-fade-in-up');
+            
+            // Add hover rule for feature-card icons
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mouseenter', () => card.querySelector('.plus-icon').style.opacity = '1');
+                card.addEventListener('mouseleave', () => card.querySelector('.plus-icon').style.opacity = '0');
+            });
+        }
+
+        function renderApp() {
+            renderSidebar();
+            renderMain();
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', renderApp);
+    </script>
+</body>
+</html>
